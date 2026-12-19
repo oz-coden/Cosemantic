@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosemantic ｜ 日英の意味比較</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f6f2;--ink:#182d34;--box:white;--line:#c8d5d1;--a:#006858}
+@media(prefers-color-scheme:dark){:root{--bg:#121d21;--ink:#ecf3f0;--box:#1c292e;--line:#425457;--a:#77e3c6}}
+body{max-width:920px;margin:5vh auto;padding:0 5vw;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px}
+strong{font-size:24px;color:var(--a);letter-spacing:-1px}h1{margin:40px 0 0;font-size:clamp(24px,4vw,36px)}
+p{margin:6px 0 18px}button,select,textarea{background:var(--box);color:inherit;font:inherit;border:1px solid var(--line);border-radius:9px;padding:7px 12px}
+button{cursor:pointer;margin:4px 4px 4px 0;font-size:14px}button:hover{border-color:var(--a)}
+div{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0 12px}
+textarea{box-sizing:border-box;width:100%;padding:14px;display:block;margin-top:7px;resize:vertical}
+section{margin:24px 0;background:var(--box);border-radius:10px;border-left:5px solid var(--a);padding:20px}
+section[data-v=changed]{border-color:#dc653f}section[data-v=unknown]{border-color:#c99230}
+h2{font-size:21px;margin:0}pre{white-space:pre-wrap;font-size:14px}small{opacity:.8}
+@media(max-width:620px){div{grid-template-columns:1fr}textarea{height:80px}}
+</style>
+<header><strong>Cosemantic</strong><small>JA ↔ EN　/　試作版</small></header>
+<h1>表現が変わっても、意味は同じ？</h1>
+<p>人数・時間・数値の条件や、申請の要否を比較します。入力はこの端末で処理します。</p>
+<nav id="examples" aria-label="例文"></nav>
+<div>
+<label>変更前<textarea rows="4" id="a"></textarea></label>
+<label>変更後<textarea rows="4" id="b"></textarea></label>
+</div>
+<label>単位のない値　<select id="domain"><option value="auto">未指定</option><option value="integer">整数</option><option value="real">実数</option></select></label>
+<section id="result" aria-live="polite"><h2 id="title">読み込み中</h2><p id="why"></p>
+<details><summary>判定データ</summary><pre id="trace"></pre></details></section>
+<small>対応する定型表現だけを比較します。人数は非負整数、時間は非負の実数として扱います。文章の事実確認や自由文の翻訳には対応していません。</small>
+<script type="module">
+import {compare} from './core.mjs'
+const el=id=>document.getElementById(id)
+function update(){
+  const r=compare(el('a').value,el('b').value,{domain:el('domain').value})
+  const unit={seconds:'秒',people:'人',scalar:''}[r.before?.type]
+  const reasons={
+    empty:'両方の欄に入力してください。', identical:'文字列が一致しています。',
+    unsupported:'対応範囲外の表現を含みます。例文を参考に条件を一つずつ入力してください。',
+    different_scope:'比較対象の種類が異なります。',
+    same_policy:'申請に関する条件が一致しています。',different_policy:'申請の義務・禁止・任意の区別が変わっています。',
+    same_range:'条件を満たす値の範囲が一致します。',
+    domain_required:'整数なら同じですが、実数なら '+r.realWitness+' で差が出ます。',
+    different_range:'例えば '+r.witness+unit+' は変更'+(r.beforeAccepts?'前':'後')+'の条件だけを満たします。'
+  }
+  el('result').dataset.v=r.verdict
+  el('title').textContent={equivalent:'同義',changed:'意味に変更あり',unknown:'判定保留'}[r.verdict]
+  el('why').textContent=reasons[r.reason]
+  el('trace').textContent=JSON.stringify(r,null,2)
+}
+for(const [name,a,b] of [
+  ['人数','100人以下','Fewer than 101 people'],
+  ['境界値','100以下','Less than 101'],
+  ['時間','1分以内','Less than 60 seconds'],
+  ['申請','申請は任意です。','Applying is optional.'],
+  ['義務の反転','You must apply.','申請は禁止です。'],
+  ['例外','申請は原則必須です。','You must apply.']
+]){
+  const button=document.createElement('button')
+  button.textContent=name
+  button.onclick=()=>{el('a').value=a;el('b').value=b;el('domain').value='auto';update()}
+  el('examples').append(button)
+}
+document.oninput=update
+el('examples').firstChild.click()
+</script>
+</html>
