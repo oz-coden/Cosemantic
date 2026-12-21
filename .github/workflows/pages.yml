@@ -1,0 +1,52 @@
+name: Test and publish Cosemantic
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check models and regression cases
+        run: |
+          node --test core.test.mjs
+          (cd grain && node compare.mjs | cmp - sample.jsonl)
+          (cd research && python3 -S check.py && python3 -S properties.py && python3 -S smoke.py)
+      - name: Test the demo in Chrome
+        run: |
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          python3 -m http.server 8080 --bind 127.0.0.1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 5 --retry-connrefused --fail -s http://127.0.0.1:8080/grain/ >/dev/null
+          node grain/browser.test.mjs
+      - name: Stage public web files
+        run: |
+          mkdir -p _site/grain
+          cp index.html core.mjs _site/
+          cp -r grain/{Prism,Strata,index.html,grain.css,app.mjs,worker.mjs,README.md} _site/grain/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

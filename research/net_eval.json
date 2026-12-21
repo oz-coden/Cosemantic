@@ -1,0 +1,35 @@
+{
+ "first": {
+  "class": 358,
+  "frame": 103,
+  "positive": 358,
+  "held": 255,
+  "negative": 120,
+  "rejected_negative": 120,
+  "accepted_correct": 103
+ },
+ "frames": {
+  "class": 358,
+  "frame": 290,
+  "positive": 358,
+  "accepted_correct": 290,
+  "held": 68,
+  "negative": 120,
+  "rejected_negative": 120
+ },
+ "clean": {
+  "class": 477,
+  "frame": 420,
+  "positive": 358,
+  "accepted_correct": 301,
+  "held": 57,
+  "negative": 120,
+  "rejected_negative": 120
+ },
+ "rules": {
+  "positive": 358,
+  "accepted_correct": 358,
+  "negative": 120,
+  "rejected_negative": 120
+ }
+}

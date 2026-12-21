@@ -1,5 +1,11 @@
 # Cosemantic
 
+[Grain の日本語デモ](https://github.oz-coden.com/Cosemantic/grain/) · [開発の系譜](research/Cosemantic-History.md) · [研究報告](research/Cosemantic-Research-Note.md) · [追試手順](research/README.md)
+
+Grain は日本語二文の矛盾を調べる研究版です。初代と GrainStrata の比較、自由入力、例文に対応しています。端末内で処理し、入力を保存・送信しません。数値は文字の重なりです。モデルの出典と配布条件は [Grain の資料](grain/README.md) を参照してください。
+
+## 初期版の条件比較
+
 **Different words. Same meaning?**
 
 変更前後の表現が同じ条件を表すかを比較する、日英対応の実験用ライブラリです。日本語同士、英語同士、日英どちらの順でも比較できます。現段階では限定した文型を規則で判定します。

@@ -1,0 +1,5 @@
+{"p":"太郎は来た。","h":"太郎は来なかった。","Grain":{"binary":0,"source":"student"},"GrainStrata":{"reference":1,"decision":null,"source":"episode"}}
+{"p":"楓は文庫本を購入した。それからそれを読んだ。","h":"楓は本を読んだ。","Grain":{"binary":1,"source":"student"},"GrainStrata":{"reference":0,"decision":null,"source":"strata"}}
+{"p":"太郎は花子より高い。","h":"花子は太郎より高い。","Grain":{"binary":1,"source":"logic"},"GrainStrata":{"reference":1,"decision":null,"source":"schema"}}
+{"p":"太郎は花子より背が高い。","h":"花子は太郎より背が高い。","Grain":{"binary":0,"source":"student"},"GrainStrata":{"reference":0,"decision":null,"source":"schema"}}
+{"p":"鞄に鍵を入れた。鞄を棚に置いた。","h":"鍵は棚にある。","Grain":{"binary":1,"source":"student"},"GrainStrata":{"reference":1,"decision":null,"source":"schema"}}

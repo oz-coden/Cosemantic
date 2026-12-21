@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Grain — 日本語の矛盾チェック | Cosemantic</title>
+<link rel="stylesheet" href="grain.css">
+<header><nav><a class="logo" href="./"><svg width="33" height="33" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round"><path d="M26 7a13 13 0 1 0 0 18M21 11a7 7 0 1 0 0 10M16 16h12"/></svg>Cosemantic <span>/</span> Grain</a><a href="https://github.com/oz-coden/Cosemantic/tree/main/grain">GitHub ↗</a></nav></header>
+<main>
+<section class="hero"><div class="eyebrow">GRAIN　/　MODEL LAB</div>
+<h1>日本語の矛盾チェック</h1><p>二つの文が同時に成り立つか、初代と後期版の判定を比べます。</p>
+<svg id="wave" viewBox="0 0 340 122" aria-hidden="true"></svg></section>
+<form>
+<div class="bar"><div class="switch" role="group" aria-label="モデル選択"><button type="button" data-mode="both" aria-pressed="true">両方を比較</button><button type="button" data-mode="first" aria-pressed="false">Grain</button><button type="button" data-mode="last" aria-pressed="false">GrainStrata</button></div>
+<label class="preset">例文<select id="examples" aria-label="例文を選ぶ"></select></label></div>
+<div class="pair">
+<label><b>前提文</b><small id="ac"></small><textarea id="a" required maxlength="512" placeholder="前提となる文を入力" spellcheck="false"></textarea></label>
+<button id="swap" type="button" title="二文を入れ替える" aria-label="二文を入れ替える">⇄</button>
+<label><b>確認文</b><small id="bc"></small><textarea id="b" required maxlength="512" placeholder="確かめたい文を入力" spellcheck="false"></textarea></label>
+</div>
+<div class="actions"><button type="button" id="reset">クリア</button><span>入力は端末内で処理</span><button class="go" type="submit">判定する　→</button></div>
+</form>
+<section aria-live="polite" id="output"></section>
+<details><summary>判定の読み方と限界</summary>
+<p>矛盾ありは二つの記述が両立しないというモデルの予測です。矛盾を検出せず、という結果でも、情報の追加や欠落がある場合があります。どちらも事実確認には使えません。</p>
+<p>初代は二択の予測、後期版は参考二択と自動確定を別々に表示します。自動確定が保留なら人の確認が必要です。短い日本語向けで、言い換えや前提の違いで誤ります。各欄の上限はUTF-16で512単位です。</p>
+<p>文字の重なりは空白を除き、同じ文字の出現数の小さい方を合計し、両文の合計文字数で割って2倍した値です。語順は考慮しません。モデルの確信度や意味の一致率ではありません。</p></details>
+<footer><a href="https://github.com/oz-coden/Cosemantic/blob/main/research/Cosemantic-History.md">開発の系譜 ↗</a><a href="https://github.com/oz-coden/Cosemantic/blob/main/research/Cosemantic-Research-Note.md">研究報告 ↗</a><a href="https://github.com/oz-coden/Cosemantic/tree/main/grain#出典と利用条件">出典・利用条件 ↗</a></footer>
+</main>
+<script type="module" src="app.mjs"></script>
+</html>
