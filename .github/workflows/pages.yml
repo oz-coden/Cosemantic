@@ -20,6 +20,7 @@ jobs:
       - name: Check models and regression cases
         run: |
           node --test core.test.mjs
+          node research/ablation/check.mjs
           (cd grain && node compare.mjs | cmp - sample.jsonl)
           (cd research && python3 -S check.py && python3 -S properties.py && python3 -S smoke.py)
       - name: Test the demo in Chrome
